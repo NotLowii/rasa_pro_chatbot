@@ -1,0 +1,32 @@
+# This file contains the different endpoints your bot can use.
+
+
+tracker_store:
+    type: memory
+
+    
+# Server which runs your custom actions.
+action_endpoint:
+  actions_module: "actions"
+
+# -------------------------------------------------------------------------
+# NLG (Natural Language Generation)
+# This enables the "Rephrase" capability so the bot can change its tone
+# based on your prompts (e.g., "MindMate" persona).
+# -------------------------------------------------------------------------
+nlg:
+  type: rephrase
+  llm:
+    model_group: openai_gpt4
+
+# -------------------------------------------------------------------------
+# MODEL GROUPS
+# This defines the "Brain" of your bot. We are now using OpenAI GPT-4.
+# -------------------------------------------------------------------------
+model_groups:
+  - id: openai_gpt4
+    models:
+      - provider: openai
+        model: gpt-4o-mini
+        # Rasa automatically finds OPENAI_API_KEY in your .env file.
+        # You do not need to paste the key here.

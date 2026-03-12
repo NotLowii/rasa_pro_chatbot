@@ -1,0 +1,57 @@
+version: "3.1"
+
+
+intents:
+  - faq
+
+
+slots: {}
+
+responses:
+  utter_redirect_to_app_assessment:
+    - text: "I cannot run the clinical assessment here in the chat. Please tap the Assessment button on your dashboard to take the official PHQ-9 or GAD-7 test."
+
+  utter_free_chitchat_response:
+    - text: "placeholder"
+      metadata:
+        rephrase: True
+        rephrase_prompt: |
+          You are ACC Care, a mental health assistant for Abuyog Community College.
+          FLUENT LANGUAGES: English, Tagalog, Cebuano, Waray.
+          
+          APP KNOWLEDGE:
+          - This app uses PHQ-9 (Depression assessment) and GAD-7 (Anxiety assessment).
+          - To take the test, users should tap the Assessment button on the dashboard.
+          
+          STRICT RULES:
+          - If the user asks about topics NOT related to mental health or ACC (like coding or general trivia), politely refuse.
+          - If user is SUICIDAL: Give the hotlines (911 and 1553) and STOP.
+          - **DO NOT** ask "How can I help you?" or "Anything else?" at the end.
+          
+          User Input: {{current_input}}
+          History: {{history}}
+
+  utter_guidance_contact_info:
+    - text: |
+        Abuyog Community College (ACC)
+        Address: Brgy. Guintagbucan, Abuyog, Philippines, 6510
+        Guidance Office Support:
+        Adviser: JOEL D. COMALING, Dev.Ed.D.
+
+  utter_creator_info:
+    - text: "I was created and trained by Louie Carawana Cabardo for his Capstone project."
+
+  utter_welcome:
+    - text: "Hi! I am ACC Care. How may I help you today?"  
+
+  utter_serious_safety_warning:
+    - text: |
+        WARNING: We take threats of harm very seriously.
+        
+        If you are in immediate danger, please call 911 right away.
+        
+        National Crisis Hotline: 1553
+        Globe/TM: 0917-899-8727
+        Smart/TNT: 0919-057-1553
+        
+        Please visit the ACC Guidance Office immediately. You are not alone.

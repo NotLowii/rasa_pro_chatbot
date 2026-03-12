@@ -1,0 +1,11 @@
+version: "3.1"
+
+nlu:
+- intent: faq/what-are-the-benefits-of-using-this-app-how-can-this-app-help-me
+  examples: |
+    - What are the benefits of using this app? / How can this app help me?
+
+responses:
+  utter_faq/what-are-the-benefits-of-using-this-app-how-can-this-app-help-me:
+  - text: |
+      This app is designed to support your mental well-being in two main ways. First, our structured assessments help you track your symptoms of anxiety and depression over time, giving you a clearer picture of your mental health. Second, I am here as your AI companion to provide a safe, non-judgmental space to talk 24/7, offer immediate coping strategies, and help you navigate difficult moments.

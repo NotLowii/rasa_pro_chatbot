@@ -1,0 +1,7 @@
+venv/
+.venv/
+.rasa/
+models/
+.git/
+.gitignore
+*.log

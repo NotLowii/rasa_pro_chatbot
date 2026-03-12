@@ -1,0 +1,13 @@
+version: "3.1"
+
+rules:
+  - rule: Welcome user at the start of a session
+    steps:
+      - intent: session_start
+      - action: action_session_start
+      - action: utter_welcome
+
+  - rule: Respond to all FAQs
+    steps:
+      - intent: faq
+      - action: utter_faq

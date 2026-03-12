@@ -1,0 +1,8 @@
+venv/
+.venv/
+MITIE/
+models/
+.rasa/
+.env
+__pycache__/
+*.log

@@ -1,0 +1,6 @@
+flows:
+  pattern_chitchat:
+    description: Conversation repair flow for interactions that require the AI's persona or RAG retrieval (e.g. general mental health questions).
+    name: pattern chitchat
+    steps:
+      - action: utter_free_chitchat_response

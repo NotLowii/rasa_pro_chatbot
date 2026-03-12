@@ -1,0 +1,32 @@
+flows:
+  ask_about_assessment_tools:
+    description: User asks what the assessment is, asks for info about PHQ-9 or GAD-7, or asks what the tests measure (Step 2 of protocol).
+    steps:
+      - action: utter_free_chitchat_response
+
+  request_to_take_test:
+    description: User explicitly asks to start the test, take the assessment, check depression score, or begin the test feature.
+    steps:
+      - action: utter_redirect_to_app_assessment
+        # Triggers the button message
+
+  ask_guidance_contact:
+    description: User asks for the guidance counselor, contact number, adviser name, office location, or scheduling (Step 3 of protocol).
+    steps:
+      - action: utter_guidance_contact_info
+
+  provide_general_support:
+    description: User expresses sadness, anxiety, stress, or asks for coping tips. User implies emotional venting (Step 1 & 4 of protocol).
+    steps:
+      - action: utter_free_chitchat_response
+        # Uses the System Prompt to give calming tips
+
+  handle_threats_or_violence:
+    description: User expresses intent to self-harm, suicide, or hurt others. High priority safety check.
+    steps:
+      - action: utter_serious_safety_warning
+
+  ask_about_creator:
+    description: User asks who created, made, built, or trained the AI/bot.
+    steps:
+      - action: utter_creator_info

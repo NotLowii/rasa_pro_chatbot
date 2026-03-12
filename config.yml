@@ -1,0 +1,29 @@
+recipe: default.v1
+language: en
+assistant_id: curious-percussion
+
+pipeline:
+
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer
+  - name: LexicalSyntacticFeaturizer
+  - name: CountVectorsFeaturizer
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 1
+    max_ngram: 4
+  - name: DIETClassifier
+    epochs: 100
+  - name: ResponseSelector
+    epochs: 100
+    retrieval_intent: faq
+
+  - name: CompactLLMCommandGenerator
+    llm:
+      model_group: openai_gpt4  
+    flow_retrieval:
+      active: false
+
+policies:
+  - name: FlowPolicy
+  - name: RulePolicy
