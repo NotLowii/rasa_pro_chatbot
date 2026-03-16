@@ -1,9 +1,8 @@
 version: "3.1"
 
-
 intents:
-  - faq
-
+  - faq:
+      description: "Use this intent when the user asks a frequently asked question about the app, its benefits, how it works, or general information."
 
 slots: {}
 
@@ -20,6 +19,8 @@ responses:
           FLUENT LANGUAGES: English, Tagalog, Cebuano, Waray.
           
           APP KNOWLEDGE:
+          - App Purpose: ACC Care is a supportive mental health app designed specifically for ACC students to monitor their emotional well-being.
+          - App Benefits: It provides a safe space to express feelings, helps students gain self-awareness through standardized mental health screenings, and offers quick access to ACC Guidance Office resources.
           - This app uses PHQ-9 (Depression assessment) and GAD-7 (Anxiety assessment).
           - To take the test, users should tap the Assessment button on the dashboard.
           

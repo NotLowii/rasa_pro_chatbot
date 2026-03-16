@@ -7,7 +7,7 @@ rules:
       - action: action_session_start
       - action: utter_welcome
 
-  - rule: Respond to all FAQs
+  - rule: Answer FAQs using the LLM prompt
     steps:
       - intent: faq
-      - action: utter_faq
+      - action: utter_free_chitchat_response

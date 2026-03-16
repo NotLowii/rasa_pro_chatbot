@@ -30,3 +30,10 @@ flows:
     description: User asks who created, made, built, or trained the AI/bot.
     steps:
       - action: utter_creator_info
+
+  admin_panel_faqs:
+    description: "Handle dynamic FAQs from faq.yml"
+    nlu_trigger:
+      - intent: faq
+    steps:
+      - action: utter_faq
