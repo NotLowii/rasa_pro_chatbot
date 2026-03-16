@@ -13,16 +13,16 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # 2. Install dependencies
-# Make sure your requirements.txt still contains the Rasa Pro registry URL
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# 3. Copy project files
-# IMPORTANT: Train locally (rasa train) and commit the generated .tar.gz 
-# inside your models/ folder to Git.
+# 3. Copy project
 COPY . .
 
-# 4. Start the Rasa Server
+# 4. Train the model and give it a fixed name
+RUN rasa train --fixed-model-name capstone_model
 
-CMD ["sh", "-c", "rasa run --enable-api --cors \"*\" --port ${PORT:-5005} -i 0.0.0.0 --model models/"]
+# 5. Start the Rasa Server
+# We explicitly point to the model we just created
+CMD rasa run --enable-api --cors "*" --port $PORT --model models/capstone_model.tar.gz
