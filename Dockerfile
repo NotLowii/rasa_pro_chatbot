@@ -24,6 +24,5 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY . .
 
 # 4. Start the Rasa Server
-# Added --host 0.0.0.0 so Render's internal proxy can route external traffic to the container
-# Wrapped in sh -c so Render correctly injects its dynamic $PORT variable
-CMD ["sh", "-c", "rasa run --enable-api --cors \"*\" --port ${PORT:-5005} --host 0.0.0.0 --model models/"]
+
+CMD ["sh", "-c", "rasa run --enable-api --cors \"*\" --port ${PORT:-5005} -i 0.0.0.0 --model models/"]
