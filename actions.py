@@ -62,3 +62,31 @@ class ActionProvideRecommendation(Action):
             dispatcher.utter_message(text="I'm having trouble connecting to the system right now. Please try again later, or reach out to the school counselor directly if you need immediate support.")
 
         return []
+
+class ActionFaqSearch(Action):
+    def name(self) -> Text:
+        return "action_faq_search"
+
+    def run(self, dispatcher: CollectingDispatcher,
+            tracker: Tracker,
+            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
+
+        user_message = tracker.latest_message.get('text')
+        laravel_url = "https://mhloucare.site/api/bot/faq-search"
+        
+        try:
+            # Ask Laravel if there is a match for the student's question
+            response = requests.get(laravel_url, params={'text': user_message})
+            
+            if response.status_code == 200:
+                answer = response.json().get('answer')
+                dispatcher.utter_message(text=answer)
+            else:
+                # If Laravel doesn't have the answer, use the default AI rephraser
+                # This falls back to the OpenAI chitchat logic you already have
+                return [] 
+                
+        except Exception as e:
+            print(f"FAQ Error: {e}")
+            
+        return []

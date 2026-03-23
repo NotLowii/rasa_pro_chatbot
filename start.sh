@@ -1,13 +1,10 @@
 #!/bin/bash
 
-# 1. Train the model first (Catches the new FAQs from Laravel/GitHub)
-echo "Training new model with latest FAQ updates..."
-rasa train
-
-# 2. Start the Action Server in the background
+# 1. Start the Action Server in the background
 echo "Starting Action Server..."
 rasa run actions --port 5055 &
 
-# 3. Start the main Rasa Server
+# 2. Start the main Rasa Server
+# Point it EXACTLY to the model file you uploaded from your computer
 echo "Starting main Rasa Server..."
-rasa run -m models --enable-api --cors "*" --port $PORT
+rasa run --enable-api --cors "*" --port $PORT --model models/20260323-091312-watery-soy.tar.gz
