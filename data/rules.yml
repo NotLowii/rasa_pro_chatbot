@@ -12,7 +12,7 @@ rules:
       - intent: faq
       - action: utter_free_chitchat_response
 
-  - rule: Handle Recommendation Request
+  - rule: Always provide recommendation signal
     steps:
-      - intent: ask_assessment_recommendation
-      - action: utter_ask_assessment_recommendation
+    - intent: ask_assessment_recommendation
+    - action: utter_ask_assessment_recommendation

@@ -5,3 +5,5 @@ models/
 .git/
 .gitignore
 *.log
+
+ngrok.exe

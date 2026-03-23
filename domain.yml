@@ -4,7 +4,8 @@ intents:
   - faq:
       description: "Use this intent when the user asks a frequently asked question about the app, its benefits, how it works, or general information."
 
-  - ask_assessment_recommendation
+  - ask_assessment_recommendation:
+      description: "Use this ONLY when the user wants to see their results, get advice, tips, or recommendations based on a test they ALREADY finished."
 
 slots: {}
 

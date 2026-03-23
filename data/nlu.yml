@@ -3,14 +3,12 @@ version: "3.1"
 nlu:
   - intent: ask_assessment_recommendation
     examples: |
-      - what can you recommend for me to do base on the result of my assessment?
-      - what should I do next?
-      - can you give me some advice on my results?
-      - what do my assessment results mean I should do?
-      - I just finished the test, what are your recommendations?
-      - give me advice based on my score
-      - what is your recommendation for my assessment result?
-      - please tell me what to do after seeing my results
+      - what is my assessment result?
+      - give me advice based on my scores
+      - what do my results mean?
+      - show me the recommendation for my recent test
+      - I finished the PHQ-9, what are the tips for me?
+      - based on my anxiety test, what should I do?
 
   - intent: faq
     examples: |
