@@ -1,5 +1,6 @@
 #!/bin/bash
 
+export OPENAI_API_KEY="sk-YOUR-ACTUAL-OPENAI-KEY-PASTE-IT-HERE"
 # 1. Start the Action Server in the background
 echo "Starting Action Server..."
 rasa run actions --port 5055 &
