@@ -3,15 +3,18 @@ version: "3.1"
 intents:
   - faq:
       description: "Use this intent when the user asks a frequently asked question about the app, its benefits, how it works, or general information."
-      
+
   - ask_assessment_recommendation
 
 slots: {}
 
-actions:
-  - action_provide_recommendation
+
 
 responses:
+
+  utter_ask_assessment_recommendation:
+    - text: "FETCH_RECOMMENDATION"
+    
   utter_redirect_to_app_assessment:
     - text: "I cannot run the clinical assessment here in the chat. Please tap the Assessment button on your dashboard to take the official PHQ-9 or GAD-7 test."
 

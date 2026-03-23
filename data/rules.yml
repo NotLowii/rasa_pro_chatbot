@@ -11,8 +11,8 @@ rules:
     steps:
       - intent: faq
       - action: utter_free_chitchat_response
-      
-  - rule: Answer assessment recommendation question
+
+  - rule: Handle Recommendation Request
     steps:
       - intent: ask_assessment_recommendation
-      - action: action_provide_recommendation
+      - action: utter_ask_assessment_recommendation
