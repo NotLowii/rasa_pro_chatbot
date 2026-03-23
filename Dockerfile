@@ -17,13 +17,12 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# 3. Copy project files
+# 3. Copy project
 COPY . .
 
-# 4. Auto-Train the model during Railway's build phase
-# We give it a fixed name ("capstone_model") so the server knows exactly what to load.
+# 4. Train the model and give it a fixed name
 RUN rasa train --fixed-model-name capstone_model
 
-# 5. Start ONLY the main Rasa Server
-# This bypasses start.sh entirely and prevents the Action Server from eating up your memory!
+# 5. Start the Rasa Server
+# We explicitly point to the model we just created
 CMD rasa run --enable-api --cors "*" --port $PORT --model models/capstone_model.tar.gz
