@@ -17,12 +17,13 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# 3. Copy project (This now includes your 'models' folder since we edited .dockerignore)
+# 3. Copy project files
 COPY . .
 
-# 4. REMOVED the 'rasa train' line to avoid the license error
-# Your local model will be used instead.
+# 4. Auto-Train the model during Railway's build phase
+# We give it a fixed name ("capstone_model") so the server knows exactly what to load.
+RUN rasa train --fixed-model-name capstone_model
 
-# 5. Start the Rasa Server & Action Server using our start script
-# This ensures your AI and your Laravel-connected Python code both run.
-CMD ["bash", "start.sh"]
+# 5. Start ONLY the main Rasa Server
+# This bypasses start.sh entirely and prevents the Action Server from eating up your memory!
+CMD rasa run --enable-api --cors "*" --port $PORT --model models/capstone_model.tar.gz
