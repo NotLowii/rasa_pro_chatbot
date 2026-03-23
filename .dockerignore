@@ -1,6 +1,5 @@
 venv/
 .venv/
-models/
 .rasa/
 .git/
 .gitignore

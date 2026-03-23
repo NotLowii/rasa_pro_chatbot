@@ -17,12 +17,12 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# 3. Copy project
+# 3. Copy project (This now includes your 'models' folder since we edited .dockerignore)
 COPY . .
 
-# 4. Train the model and give it a fixed name
-RUN rasa train --fixed-model-name capstone_model
+# 4. REMOVED the 'rasa train' line to avoid the license error
+# Your local model will be used instead.
 
-# 5. Start the Rasa Server
-# We explicitly point to the model we just created
-CMD rasa run --enable-api --cors "*" --port $PORT --model models/capstone_model.tar.gz
+# 5. Start the Rasa Server & Action Server using our start script
+# This ensures your AI and your Laravel-connected Python code both run.
+CMD ["bash", "start.sh"]
