@@ -1,3 +1,5 @@
 rasa-pro[nlu]
 python-dotenv
 openai
+requests
+rasa-sdk

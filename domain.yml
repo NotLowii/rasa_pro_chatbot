@@ -3,8 +3,13 @@ version: "3.1"
 intents:
   - faq:
       description: "Use this intent when the user asks a frequently asked question about the app, its benefits, how it works, or general information."
+      
+  - ask_assessment_recommendation
 
 slots: {}
+
+actions:
+  - action_provide_recommendation
 
 responses:
   utter_redirect_to_app_assessment:

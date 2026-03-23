@@ -1,0 +1,24 @@
+version: "3.1"
+
+nlu:
+  - intent: ask_assessment_recommendation
+    examples: |
+      - what can you recommend for me to do base on the result of my assessment?
+      - what should I do next?
+      - can you give me some advice on my results?
+      - what do my assessment results mean I should do?
+      - I just finished the test, what are your recommendations?
+      - give me advice based on my score
+      - what is your recommendation for my assessment result?
+      - please tell me what to do after seeing my results
+
+  - intent: faq
+    examples: |
+      - what is this app for?
+      - how do I use this app?
+      - what is the benefit of using ACC Care?
+      - how do I take the mental health test?
+      - what is the PHQ-9?
+      - what is the GAD-7?
+      - why should I take the assessment?
+      - tell me more about this application
