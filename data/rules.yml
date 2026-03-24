@@ -7,12 +7,13 @@ rules:
       - action: action_session_start
       - action: utter_welcome
 
-  - rule: Answer FAQs using the LLM prompt
+  - rule: Answer FAQs using the LLM prompt with History Memory
     steps:
       - intent: faq
       - action: utter_free_chitchat_response
 
-  - rule: Always provide recommendation signal
+  - rule: Trigger local Python action for assessment recommendation
     steps:
-    - intent: ask_assessment_recommendation
-    - action: utter_ask_assessment_recommendation
+      - intent: ask_assessment_recommendation
+      # CHANGED: This now points to your Python code in actions.py instead of the text placeholder
+      - action: action_provide_recommendation

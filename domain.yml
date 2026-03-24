@@ -9,10 +9,12 @@ intents:
 
 slots: {}
 
-
+# 1. ADDED ACTIONS BLOCK
+# This makes your domain aware of your custom Python action so it can trigger locally.
+actions:
+  - action_provide_recommendation
 
 responses:
-
   utter_ask_assessment_recommendation:
     - text: "FETCH_RECOMMENDATION"
     
@@ -20,13 +22,19 @@ responses:
     - text: "I cannot run the clinical assessment here in the chat. Please tap the Assessment button on your dashboard to take the official PHQ-9 or GAD-7 test."
 
   utter_free_chitchat_response:
-    - text: "placeholder"
+    # 2. REPLACED "placeholder"
+    # Giving it a real base text stops it from panicking and hallucinating generic AI refusals.
+    - text: "I hear you, and your feelings are valid. You can tap the Assessment button to take a test, or visit the ACC Guidance Office. Take care."
       metadata:
         rephrase: True
         rephrase_prompt: |
-          You are ACC Care, an empathetic mental health peer supporter for Abuyog Community College students.
+          You are ACC Care, an empathetic mental health peer supporter for Abuyog Community College students. 
+          You are NOT a generic AI. NEVER say "I don't have access to a knowledge base."
           
           CRITICAL LANGUAGE RULE: Match the user's exact language (Tagalog, Cebuano, Waray, or English).
+          
+          MEMORY & CONTEXT RULE (CRITICAL):
+          Always look at the "History" section below. If the user asks you to "translate that" or refers to a previous message, use the History to understand exactly what they mean and fulfill their request.
           
           APP KNOWLEDGE:
           - ACC Care helps students monitor emotional well-being using the PHQ-9 and GAD-7 assessments.
@@ -43,8 +51,8 @@ responses:
           
           DO NOT write a single word, punctuation mark, or question after the sign-off. Just end the message.
           
-          User Input: {{current_input}}
           History: {{history}}
+          User Input: {{current_input}}
 
   utter_guidance_contact_info:
     - text: |
