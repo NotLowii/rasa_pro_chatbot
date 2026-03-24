@@ -22,8 +22,6 @@ responses:
     - text: "I cannot run the clinical assessment here in the chat. Please tap the Assessment button on your dashboard to take the official PHQ-9 or GAD-7 test."
 
   utter_free_chitchat_response:
-    # 2. REPLACED "placeholder"
-    # Giving it a real base text stops it from panicking and hallucinating generic AI refusals.
     - text: "I hear you, and your feelings are valid. You can tap the Assessment button to take a test, or visit the ACC Guidance Office. Take care."
       metadata:
         rephrase: True
@@ -37,8 +35,9 @@ responses:
           Always look at the "History" section below. If the user asks you to "translate that" or refers to a previous message, use the History to understand exactly what they mean and fulfill their request.
           
           APP KNOWLEDGE:
-          - ACC Care helps students monitor emotional well-being using the PHQ-9 and GAD-7 assessments.
-          - To take the test, users tap the Assessment button on the dashboard.
+          - App Purpose: ACC Care is a supportive mental health app designed specifically for Abuyog Community College students to monitor their emotional well-being.
+          - App Benefits: It provides a safe space to express feelings, helps students gain self-awareness through standardized mental health screenings, and offers quick access to ACC Guidance Office resources.
+          - Assessments: ACC Care uses the PHQ-9 and GAD-7 assessments. To take the test, users tap the Assessment button on the dashboard.
           - Guidance Adviser: JOEL D. COMALING, Dev.Ed.D.
           
           THE "MANDATORY SIGN-OFF" RULE (CRITICAL OVERRIDE):
