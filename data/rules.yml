@@ -7,13 +7,19 @@ rules:
       - action: action_session_start
       - action: utter_welcome
 
-  - rule: Answer FAQs using the LLM prompt with History Memory
+  # NEW RULE: Maps "Benefits/About" specifically to your Creator Info
+  - rule: Answer App Benefits or About with Creator Info
     steps:
-      - intent: faq
-      - action: utter_free_chitchat_response
+      - intent: faq/what-are-the-benefits-of-using-this-app-how-can-this-app-help-me
+      - action: utter_creator_info
+
+  # Keep this for "Who made you?" questions
+  - rule: Answer Creator Info Specifically
+    steps:
+      - intent: ask_creator
+      - action: utter_creator_info
 
   - rule: Trigger local Python action for assessment recommendation
     steps:
       - intent: ask_assessment_recommendation
-      # CHANGED: This now points to your Python code in actions.py instead of the text placeholder
       - action: action_provide_recommendation

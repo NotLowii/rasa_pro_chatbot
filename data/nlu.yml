@@ -6,17 +6,25 @@ nlu:
       - what is my assessment result?
       - give me advice based on my scores
       - what do my results mean?
-      - show me the recommendation for my recent test
-      - I finished the PHQ-9, what are the tips for me?
-      - based on my anxiety test, what should I do?
 
-  - intent: faq
+  - intent: faq/what-are-the-benefits-of-using-this-app-how-can-this-app-help-me
     examples: |
-      - what is this app for?
-      - how do I use this app?
-      - what is the benefit of using ACC Care?
-      - how do I take the mental health test?
-      - what is the PHQ-9?
-      - what is the GAD-7?
-      - why should I take the assessment?
-      - tell me more about this application
+      - What are the benefits of using this app?
+      - How can this app help me?
+      - What is this app about?
+      - tell me about the benefits
+      - what does this app do?
+      - what is this app about and what are its benefits?
+
+  - intent: ask_creator
+    examples: |
+      - who created you?
+      - who made this app?
+      - who is your developer?
+      - who is Louie?
+      - who trained this ai?
+      - app benefits and creator info
+      - app benefits
+      - what is this app about and who created it?
+      - about the app and its creator
+      - about this app

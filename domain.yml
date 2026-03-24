@@ -2,10 +2,11 @@ version: "3.1"
 
 intents:
   - faq:
-      description: "Use this intent when the user asks a frequently asked question about the app, its benefits, how it works, or general information."
-
+      description: "Admin Panel FAQs"
+  - ask_creator:
+      description: "Who made the app"
   - ask_assessment_recommendation:
-      description: "Use this ONLY when the user wants to see their results, get advice, tips, or recommendations based on a test they ALREADY finished."
+      description: "Post-test advice"
 
 slots: {}
 
@@ -20,6 +21,11 @@ responses:
     
   utter_redirect_to_app_assessment:
     - text: "I cannot run the clinical assessment here in the chat. Please tap the Assessment button on your dashboard to take the official PHQ-9 or GAD-7 test."
+
+  utter_faq/what-are-the-benefits-of-using-this-app-how-can-this-app-help-me:
+    - text: |
+        This app is designed to support your mental well-being in two main ways. First, our structured assessments (PHQ-9 and GAD-7) help you track your symptoms of anxiety and depression over time. Second, I am here as your AI companion to provide a safe, non-judgmental space to talk 24/7 and offer immediate coping strategies.
+
 
   utter_free_chitchat_response:
     - text: "I hear you, and your feelings are valid. You can tap the Assessment button to take a test, or visit the ACC Guidance Office. Take care."
@@ -65,8 +71,11 @@ responses:
         Guidance Office Support:
         Adviser: JOEL D. COMALING, Dev.Ed.D.
 
+
+ 
+
   utter_creator_info:
-    - text: "I was created and trained by Louie Carawana Cabardo for his Capstone project."
+    - text: "I am ACC Care, an AI-driven mental health companion developed and trained by Louie Carawana Cabardo for his BSIT Capstone Project. My purpose is to provide Abuyog Community College students with a safe, 24/7 space for emotional support, offering standardized mental health assessments (PHQ-9 and GAD-7) and immediate access to campus guidance resources."
 
   utter_welcome:
     - text: "Hi! I am ACC Care. How may I help you today?"  
@@ -82,3 +91,4 @@ responses:
         Smart/TNT: 0919-057-1553
         
         Please visit the ACC Guidance Office immediately. You are not alone.
+        
