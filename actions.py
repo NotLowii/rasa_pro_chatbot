@@ -18,9 +18,12 @@ class ActionProvideRecommendation(Action):
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
 
         user_id = tracker.sender_id
+        # Grab the user's exact message so OpenAI knows what language to reply in
+        user_message = tracker.latest_message.get('text', '')
+        
         laravel_api_url = f"https://mhloucare.site/api/bot/latest-assessment/{user_id}"
         
-        # Initialize OpenAI Client (Make sure your API key is in your environment variables)
+        # Initialize OpenAI Client
         api_key = os.environ.get("OPENAI_API_KEY")
         client: Optional["OpenAI"] = None
         if OpenAI and api_key:
@@ -47,14 +50,27 @@ class ActionProvideRecommendation(Action):
                     core_advice = "Keep up your current healthy routines!"
 
                 # 2. Use OpenAI to make the response empathetic and natural (if available)
-                # We use a strict System Prompt to prevent the AI from playing doctor
                 if client:
                     completion = client.chat.completions.create(
                         model=os.environ.get("OPENAI_ACTIONS_MODEL", "gpt-3.5-turbo"),
                         temperature=0.7,
                         messages=[
-                            {"role": "system", "content": "You are a warm, empathetic AI mental health assistant for college students. Your job is to deliver the provided recommendation naturally and kindly. DO NOT invent new medical advice. ONLY deliver the core message provided, adding a supportive tone."},
-                            {"role": "user", "content": f"The student's symptom severity is '{severity}'. The required core advice you must deliver is: '{core_advice}'. Draft a short, supportive response delivering this exact advice."}
+                            {
+                                "role": "system", 
+                                "content": (
+                                    "You are ACC Care, a warm and empathetic mental health assistant for Abuyog Community College students. "
+                                    "Your job is to deliver the provided recommendation naturally and kindly. "
+                                    "DO NOT invent new medical advice. ONLY deliver the core message provided, adding a supportive tone. "
+                                    "CRITICAL LANGUAGE RULE: You MUST translate and deliver this recommendation in the EXACT SAME LANGUAGE as the user's most recent message. "
+                                    "If the user spoke Tagalog, reply in Tagalog. If Cebuano, reply in Cebuano. If Waray, reply in Waray. "
+                                    "CRITICAL CLOSING RULE: End your response immediately after delivering the advice. "
+                                    "YOU ARE STRICTLY FORBIDDEN from asking any follow-up questions like 'Is there anything else I can help with?' or 'How can I assist you today?'."
+                                )
+                            },
+                            {
+                                "role": "user", 
+                                "content": f"The user just said: '{user_message}'. \n\nThe student's symptom severity is '{severity}'. The required core advice you must deliver is: '{core_advice}'. Draft a short, supportive response delivering this exact advice matching the user's language."
+                            }
                         ],
                         timeout=10,
                     )
@@ -97,7 +113,6 @@ class ActionFaqSearch(Action):
                     return []
             else:
                 # If Laravel doesn't have the answer, use the default AI rephraser
-                # This falls back to the OpenAI chitchat logic you already have
                 return [] 
                 
         except Exception as e:
