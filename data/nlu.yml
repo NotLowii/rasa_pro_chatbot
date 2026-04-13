@@ -24,6 +24,11 @@ nlu:
       - what is my assessment result?
       - give me advice based on my scores
       - what do my results mean?
+      - give me tips based on my assessment result
+      - tips based on my latest assessment
+      - can you check my assessment history and give tips
+      - what tips can you give from my past assessment results
+      - advice based on my assessment history
 
   - intent: ask_creator
     examples: |
