@@ -32,6 +32,52 @@ class ActionProvideRecommendation(Action):
             print(f"Fetch error for {url}: {e}")
         return None
 
+    def _read_nested(self, data: Any, path: List[Text]) -> Optional[Any]:
+        value = data
+        for key in path:
+            if not isinstance(value, dict):
+                return None
+            value = value.get(key)
+        return value
+
+    def _candidate_user_ids(self, tracker: Tracker) -> List[Text]:
+        candidates: List[Text] = []
+
+        sender_id = (tracker.sender_id or "").strip()
+        if sender_id:
+            candidates.append(sender_id)
+
+        latest = tracker.latest_message or {}
+        metadata = latest.get("metadata") or {}
+
+        metadata_paths = [
+            ["user_id"],
+            ["student_id"],
+            ["uid"],
+            ["id"],
+            ["user", "id"],
+            ["student", "id"],
+            ["auth", "user_id"],
+        ]
+
+        for path in metadata_paths:
+            value = self._read_nested(metadata, path)
+            if value is None:
+                continue
+            text = str(value).strip()
+            if text and text not in candidates:
+                candidates.append(text)
+
+        for slot_name in ["user_id", "student_id", "auth_user_id"]:
+            slot_val = tracker.get_slot(slot_name)
+            if slot_val is None:
+                continue
+            text = str(slot_val).strip()
+            if text and text not in candidates:
+                candidates.append(text)
+
+        return candidates
+
     def _extract_history(self, payload: Any) -> List[Dict[Text, Any]]:
         if payload is None:
             return []
@@ -92,17 +138,11 @@ class ActionProvideRecommendation(Action):
             tracker: Tracker,
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
 
-        user_id = tracker.sender_id
+        user_ids = self._candidate_user_ids(tracker)
         # Grab the user's exact message so OpenAI knows what language to reply in
         user_message = tracker.latest_message.get('text', '')
 
         base_url = os.environ.get("LARAVEL_BOT_BASE_URL", "https://mhloucare.site/api/bot").rstrip("/")
-        latest_url = f"{base_url}/latest-assessment/{user_id}"
-        history_urls = [
-            f"{base_url}/assessment-history/{user_id}",
-            f"{base_url}/history/{user_id}",
-            f"{base_url}/assessments/{user_id}",
-        ]
         
         # Initialize OpenAI Client
         api_key = os.environ.get("OPENAI_API_KEY")
@@ -111,18 +151,32 @@ class ActionProvideRecommendation(Action):
             client = OpenAI(api_key=api_key)
 
         try:
-            # 1. Fetch the hard data from your Laravel backend
-            data = self._fetch_json(latest_url)
+            # 1. Fetch latest assessment by trying multiple user-id candidates.
+            data = None
+            matched_user_id: Optional[Text] = None
+            for uid in user_ids:
+                latest_url = f"{base_url}/latest-assessment/{uid}"
+                current = self._fetch_json(latest_url)
+                if current:
+                    data = current
+                    matched_user_id = uid
+                    break
 
             if data:
                 severity = data.get("severity")
 
                 history: List[Dict[Text, Any]] = []
-                for history_url in history_urls:
-                    payload = self._fetch_json(history_url)
-                    history = self._extract_history(payload)
-                    if history:
-                        break
+                if matched_user_id:
+                    history_urls = [
+                        f"{base_url}/assessment-history/{matched_user_id}",
+                        f"{base_url}/history/{matched_user_id}",
+                        f"{base_url}/assessments/{matched_user_id}",
+                    ]
+                    for history_url in history_urls:
+                        payload = self._fetch_json(history_url)
+                        history = self._extract_history(payload)
+                        if history:
+                            break
                 history_summary = self._history_summary(history, severity)
                 
                 # Default safety text if none is found
@@ -182,7 +236,12 @@ class ActionProvideRecommendation(Action):
                     dispatcher.utter_message(text=fallback_text)
                 
             else:
-                dispatcher.utter_message(text="I couldn't find your recent assessment results in the system. Have you completed the test yet?")
+                dispatcher.utter_message(
+                    text=(
+                        "I couldn't find your recent assessment results in the system. "
+                        "Please make sure you are logged in with the same account you used for the assessment, then try again."
+                    )
+                )
                 
         except Exception as e:
             print(f"Error: {e}")
