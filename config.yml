@@ -14,9 +14,6 @@ pipeline:
     max_ngram: 4
   - name: DIETClassifier
     epochs: 100
-  - name: ResponseSelector
-    epochs: 100
-    retrieval_intent: faq
 
   - name: CompactLLMCommandGenerator
     llm:

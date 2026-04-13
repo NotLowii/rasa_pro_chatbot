@@ -1,20 +1,29 @@
 version: "3.1"
 
 nlu:
+  - intent: ask_app_info
+    examples: |
+      - what is the purpose of this app?
+      - what is purposde of this app?
+      - what is this app for?
+      - what are the benefits of this app?
+      - what are the benefits of using this app?
+      - how can this app help me?
+      - what is this app about?
+      - tell me about this app
+      - app info
+      - app information
+      - what is the goal of this app?
+      - what is this app about and what are its benefits?
+      - tell me again what this app is about
+      - can you repeat the benefits of this app
+      - explain this app again
+
   - intent: ask_assessment_recommendation
     examples: |
       - what is my assessment result?
       - give me advice based on my scores
       - what do my results mean?
-
-  - intent: faq/what-are-the-benefits-of-using-this-app-how-can-this-app-help-me
-    examples: |
-      - What are the benefits of using this app?
-      - How can this app help me?
-      - What is this app about?
-      - tell me about the benefits
-      - what does this app do?
-      - what is this app about and what are its benefits?
 
   - intent: ask_creator
     examples: |
@@ -27,4 +36,3 @@ nlu:
       - app benefits
       - what is this app about and who created it?
       - about the app and its creator
-      - about this app

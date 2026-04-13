@@ -31,9 +31,22 @@ flows:
     steps:
       - action: utter_creator_info
 
-  admin_panel_faqs:
-    description: "Handle dynamic FAQs from faq.yml"
+  ask_about_app_info:
+    description: User asks app purpose, app benefits, or what this app does.
     nlu_trigger:
-      - intent: faq
+      - intent: ask_app_info
     steps:
-      - action: utter_faq
+      - action: utter_app_info
+
+  pattern_completed:
+    description: Disable auto follow-up prompt after completed flows.
+    name: pattern completed
+    steps:
+      - noop: true
+        next: END
+
+  pattern_search:
+    description: Override default no-knowledge-base response.
+    name: pattern search
+    steps:
+      - action: utter_free_chitchat_response
