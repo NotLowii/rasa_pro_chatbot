@@ -1,0 +1,36 @@
+version: "3.1"
+
+# Admin-managed FAQ knowledge base.
+
+# Pattern:
+# nlu:
+#   - intent: admin_knowledge/your_topic_slug
+#     examples: |
+#       - question variant 1
+#       - question variant 2
+#
+# responses:
+#   utter_admin_knowledge/your_topic_slug:
+#     - text: "Answer text shown to the user."
+
+nlu:
+  - intent: admin_knowledge/guidance_office_hours
+    examples: |
+      - what time is the guidance office open?
+      - guidance office hours
+      - when can i visit the guidance office?
+      - is the guidance office open today?
+
+  - intent: admin_knowledge/assessment_location
+    examples: |
+      - where can i take the phq-9 and gad-7?
+      - where do i take the assessment?
+      - how do i start the test in the app?
+      - where is the assessment button?
+
+responses:
+  utter_admin_knowledge/guidance_office_hours:
+    - text: "The ACC Guidance Office is open Monday through Thursday, from 7:00 AM to 6:00 PM."
+
+  utter_admin_knowledge/assessment_location:
+    - text: "You can take the PHQ-9 and GAD-7 by tapping the Assessment button on your ACC Care dashboard."

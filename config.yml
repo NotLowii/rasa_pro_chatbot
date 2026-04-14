@@ -15,6 +15,10 @@ pipeline:
   - name: DIETClassifier
     epochs: 100
 
+  # Enables FAQ/retrieval responses (no custom action needed).
+  - name: ResponseSelector
+    epochs: 100
+
   - name: CompactLLMCommandGenerator
     llm:
       model_group: openai_gpt4  

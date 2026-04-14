@@ -1,4 +1,11 @@
 flows:
+  answer_admin_knowledge_faq:
+    description: User asks a question that belongs to admin-managed FAQ knowledge.
+    nlu_trigger:
+      - intent: admin_knowledge
+    steps:
+      - action: utter_admin_knowledge
+
   ask_about_assessment_tools:
     description: User asks what the assessment is, asks for info about PHQ-9 or GAD-7, or asks what the tests measure (Step 2 of protocol).
     steps:
@@ -11,7 +18,7 @@ flows:
         # Triggers the button message
 
   ask_guidance_contact:
-    description: User asks for the guidance counselor, contact number, adviser name, office location, or scheduling (Step 3 of protocol).
+    description: User asks specifically for ACC Guidance Office contact details like adviser name and office address (Step 3 of protocol).
     steps:
       - action: utter_guidance_contact_info
 
