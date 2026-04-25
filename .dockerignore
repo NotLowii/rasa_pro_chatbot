@@ -1,10 +1,11 @@
 venv/
 .venv/
+.env/
 models/
 .rasa/
 .git/
 .gitignore
 *.log
-.env
+
 
 ngrok.exe
