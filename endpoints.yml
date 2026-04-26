@@ -10,7 +10,7 @@ tracker_store:
 #  actions_module: "actions"
 
 action_endpoint:
-  url: "https://terica-plasmodial-encyclopedically.ngrok-free.dev/webhook"
+  url: "${ACTION_SERVER_URL}"
 
 # -------------------------------------------------------------------------
 # NLG (Natural Language Generation)
